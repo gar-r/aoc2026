@@ -6,6 +6,7 @@ import "core:flags"
 import "common"
 import "day01"
 import "day02"
+import "day03"
 
 Options :: struct {
     day: string `args:"pos=0,required" usage:"Day to solve."`,
@@ -45,5 +46,6 @@ get_runners :: proc() -> map[string]proc(common.Data) {
     runners: map[string]proc(common.Data)
     runners["day01"] = day01.run
     runners["day02"] = day02.run
+    runners["day03"] = day03.run
     return runners
 }
