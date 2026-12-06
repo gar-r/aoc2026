@@ -30,6 +30,26 @@ run :: proc(data: common.Data) {
     }
 
     fmt.printfln("part 1: %s", middle)
+
+    fits := fit_grid({ corners, dists })
+    defer {
+        for m in fits {
+            delete(m)
+        }
+    }
+
+    pins := PINS
+    target := "2026"
+    if len(dists[0]) == 9 {
+        pins = PINS_EXAMPLE
+        target = "7"
+    }
+
+    if c, ok := oriented_coord(fits, pins, target); ok {
+        fmt.printfln("part 2: %d,%d", c.x, c.y)
+    } else {
+        fmt.printfln("part 2: no orientation found :(")
+    }
 }
 
 find_corners :: proc(g: ^common.Graph(string)) -> [4]string {
@@ -51,8 +71,10 @@ build_graph :: proc(data: common.Data) -> common.Graph(string) {
     common.graph_init(&g, .Undirected)
     for d in data.lines {
         parts := strings.split(d, "-")
+        defer delete(parts)
         src := parts[0]
         dst_list := strings.split(parts[1], ",")
+        defer delete(dst_list)
         for dst in dst_list {
             common.graph_add_edge(&g, src, dst)
         }
