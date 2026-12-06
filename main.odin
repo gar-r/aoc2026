@@ -9,6 +9,7 @@ import "day02"
 import "day03"
 import "day04"
 import "day05"
+import "day06"
 
 Options :: struct {
     day: string `args:"pos=0,required" usage:"Day to solve."`,
@@ -51,5 +52,6 @@ get_runners :: proc() -> map[string]proc(common.Data) {
     runners["day03"] = day03.run
     runners["day04"] = day04.run
     runners["day05"] = day05.run
+    runners["day06"] = day06.run
     return runners
 }
