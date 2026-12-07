@@ -13,6 +13,14 @@ parse :: proc(data: common.Data) -> map[string]Instr {
 	return res // return map by node
 }
 
+parse_all :: proc(data: common.Data) -> [dynamic]Instr {
+	res: [dynamic]Instr
+	for line in data.lines {
+		append(&res, parse_line(line))
+	}
+	return res // every instruction, duplicates included
+}
+
 parse_line :: proc(s: string) -> Instr {
 	p := strings.split(s, " is ")
 	defer delete(p)

@@ -11,6 +11,8 @@ run :: proc(data: common.Data) {
     shovel, missing := resolve(&instructions, "SHOVEL")
 	print_resolve("SHOVEL", shovel, missing)
 
+    // part 2
+    part2(data)
 }
 
 print_resolve :: proc(name: string, coord: Coord, missing: string) {
