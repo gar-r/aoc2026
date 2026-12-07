@@ -57,7 +57,6 @@ oriented_coord :: proc(fits: [8]map[string]coord, pins: []pin, target: string) -
 fit_corners :: proc(gd: grid_data, span: int) -> (res: [8][2]int) {
 	idx := 0
 	for i in 0 ..< 4 { 	// for each corner
-		a := gd.corners[i]
 		for j in 0 ..< 4 {
 			b := gd.corners[j]
 			dist := gd.dists[i][b]
@@ -71,6 +70,8 @@ fit_corners :: proc(gd: grid_data, span: int) -> (res: [8][2]int) {
 }
 
 calc_span :: proc(gd: grid_data) -> int {
+	// The two adjacent corners are the closest ones from any corner; the
+	// diagonal is twice as far, so the minimum of the three is the span.
 	span := gd.dists[0][gd.corners[1]]
 	for i in 2 ..< 4 {
 		dist := gd.dists[0][gd.corners[i]]

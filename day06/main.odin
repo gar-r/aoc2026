@@ -40,7 +40,7 @@ run :: proc(data: common.Data) {
 
     pins := PINS
     target := "2026"
-    if len(dists[0]) == 9 {
+    if "2026" not_in dists[0] { // the 3x3 example has no light 2026
         pins = PINS_EXAMPLE
         target = "7"
     }
