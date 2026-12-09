@@ -7,7 +7,7 @@
             "preLaunchTask": "Build",
             "name": "Debug",
             "program": "${workspaceFolder}/build/debug",
-            "args": [ "day08" ],
+            "args": [ "day09" ],
             "cwd": "${workspaceFolder}"
         }
     ]
