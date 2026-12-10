@@ -26,6 +26,10 @@ set_clear :: proc(s: ^Set($T)) {
     clear(&s.m)
 }
 
+set_len :: proc(s: ^Set($T)) -> int {
+    return len(s.m)
+}
+
 set_destroy :: proc(s: ^Set($T)) {
     delete(s.m)
     s.m = nil
