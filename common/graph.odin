@@ -1,6 +1,7 @@
 package common
 
 import "base:intrinsics"
+import "core:slice"
 
 Graph_Kind :: enum {
 	Directed,
@@ -50,6 +51,11 @@ graph_clear :: proc(g: ^Graph($T)) {
 }
 
 graph_add_edge :: proc(g: ^Graph($T), from, to: T) {
+	// Undirected graphs are simple graphs: an edge is an unordered pair,
+	// so re-adding it (either direction, or a repeated self-loop) is a no-op.
+	if g.kind == .Undirected && slice.contains(g.adj[from][:], to) {
+		return
+	}
 	g.nodes[from] = {}
 	g.nodes[to] = {}
 	g.in_deg[to] += 1

@@ -93,8 +93,56 @@ test_graph_duplicate_edges :: proc(t: ^testing.T) {
 	graph_add_edge(&g, 1, 2)
 	graph_add_edge(&g, 1, 2)
 
-	testing.expect_value(t, graph_edge_count(&g), 2)
+	testing.expect_value(t, graph_edge_count(&g), 1)
+	testing.expect_value(t, len(g.adj[1]), 1)
 	testing.expect(t, graph_has_edge(&g, 1, 2))
+}
+
+@(test)
+test_graph_undirected_reverse_duplicate :: proc(t: ^testing.T) {
+	g: Graph(int)
+	graph_init(&g)
+	defer graph_destroy(&g)
+
+	graph_add_edge(&g, 1, 2)
+	graph_add_edge(&g, 2, 1)
+
+	testing.expect_value(t, graph_edge_count(&g), 1)
+	testing.expect_value(t, len(g.adj[1]), 1)
+	testing.expect_value(t, g.adj[1][0], 2)
+	testing.expect_value(t, len(g.adj[2]), 1)
+	testing.expect_value(t, g.adj[2][0], 1)
+}
+
+@(test)
+test_graph_undirected_reverse_duplicate_degrees :: proc(t: ^testing.T) {
+	g: Graph(int)
+	graph_init(&g)
+	defer graph_destroy(&g)
+
+	graph_add_edge(&g, 1, 2)
+	graph_add_edge(&g, 2, 1)
+
+	testing.expect_value(t, graph_in_degree(&g, 1), 1)
+	testing.expect_value(t, graph_out_degree(&g, 1), 1)
+	testing.expect_value(t, graph_in_degree(&g, 2), 1)
+	testing.expect_value(t, graph_out_degree(&g, 2), 1)
+}
+
+@(test)
+test_graph_undirected_duplicate_self_loop :: proc(t: ^testing.T) {
+	g: Graph(int)
+	graph_init(&g)
+	defer graph_destroy(&g)
+
+	graph_add_edge(&g, 7, 7)
+	graph_add_edge(&g, 7, 7)
+
+	testing.expect_value(t, graph_edge_count(&g), 1)
+	testing.expect_value(t, len(g.adj[7]), 1)
+	testing.expect_value(t, g.adj[7][0], 7)
+	testing.expect_value(t, graph_in_degree(&g, 7), 1)
+	testing.expect_value(t, graph_out_degree(&g, 7), 1)
 }
 
 @(test)
