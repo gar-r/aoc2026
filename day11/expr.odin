@@ -53,3 +53,25 @@ eval :: proc(e: ^Expr, acc: int) -> int {
 	}
 	return 0
 }
+
+// The expression as a function of acc: a*acc + b.
+linear :: proc(e: ^Expr) -> (a: int, b: int) {
+	switch v in e^ {
+	case int:
+		return 0, v
+	case string:
+		return 1, 0
+	case Bin:
+		al, bl := linear(v.l)
+		ar, br := linear(v.r)
+		switch v.op {
+		case .Add:
+			return al + ar, bl + br
+		case .Sub:
+			return al - ar, bl - br
+		case .Lt, .Gt:
+			panic("day11: comparison in an arithmetic expression")
+		}
+	}
+	return 0, 0
+}

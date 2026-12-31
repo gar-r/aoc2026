@@ -10,14 +10,21 @@ run :: proc(data: common.Data) {
 
 	acc := 2026
 
+	// part 1
+	fmt.printfln("result: %d", run_program(statements[:], acc))
+
+	// part 2
+	fmt.printfln("result: %d", preimage_count(statements[:], acc))
+}
+
+run_program :: proc(statements: []Statement, start: int) -> int {
+	acc := start
 	for s in statements {
 		if s.cond == nil || eval(s.cond, acc) != 0 {
 			acc = eval(s.body, acc)
 		}
 	}
-
-	// part 1
-	fmt.printfln("result: %d", acc)
+	return acc
 }
 
 parse_statements :: proc(data: common.Data) -> [dynamic]Statement {
