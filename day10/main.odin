@@ -13,7 +13,16 @@ run :: proc(data: common.Data) {
 		}
 		delete(regions)
 	}
+	// part 1
 	fmt.printfln("result: %v", solve(regions[:]))
+
+	// part 2
+	p2, ok := solve_broadcast(regions[:], verbose = true)
+	if !ok {
+		fmt.println("broadcast: no solution")
+		return
+	}
+	fmt.printfln("broadcast: %v", p2)
 }
 
 parse_regions :: proc(data: common.Data) -> [dynamic]common.Map2D {
